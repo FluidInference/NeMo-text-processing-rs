@@ -343,6 +343,31 @@ fn test_sentence_time_in_context() {
 }
 
 #[test]
+fn test_sentence_time_in_the_morning_and_afternoon() {
+    // " in the morning" and " in the afternoon" were cut one byte too long, so the hour
+    // lost its last letter and the time wasn't read, as " in the evening" already was.
+    assert_eq!(normalize_sentence("seven in the morning"), "07:00 a.m.");
+    assert_eq!(normalize_sentence("five in the afternoon"), "05:00 p.m.");
+    assert_eq!(normalize_sentence("seven in the evening"), "07:00 p.m.");
+    assert_eq!(
+        normalize_sentence("call me at seven in the morning"),
+        "call me at 07:00 a.m."
+    );
+}
+
+#[test]
+fn test_sentence_time_hyphenated_minutes() {
+    assert_eq!(
+        normalize_sentence("the train leaves at seven oh-five pm"),
+        "the train leaves at 07:05 p.m."
+    );
+    assert_eq!(
+        normalize_sentence("we start at nine oh-oh pm"),
+        "we start at 09:00 p.m."
+    );
+}
+
+#[test]
 fn test_sentence_tens_lists() {
     assert_eq!(normalize_sentence("twenty thirty forty"), "20 30 40");
     assert_eq!(
